@@ -4,8 +4,9 @@ from .views import (
 )
 
 urlpatterns = [
-    path('personas/', PersonaList.as_view(), name='persona-list'),
-    path('personas/crear/', CrearPersona.as_view(), name='crear-persona'),
-    path('personas/actualizar/<int:pk>/', ActualizarPersona.as_view(), name='actualizar-persona'),
-    path('personas/documento/<str:documento>/', PersonaByDocumento.as_view(), name='persona-por-documento'),
+    # Operaciones de personas
+    path('personas/', PersonaList.as_view(), name='persona-list'),           # GET: listar todas
+    path('personas/crear/', CrearPersona.as_view(), name='persona-create'),  # POST: crear nueva
+    path('personas/<int:pk>/', ActualizarPersona.as_view(), name='persona-update'),  # PUT: actualizar
+    path('personas/buscar/<str:documento>/', PersonaByDocumento.as_view(), name='persona-search'),
 ]
